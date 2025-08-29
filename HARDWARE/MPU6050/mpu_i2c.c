@@ -1,4 +1,4 @@
-﻿#include "includes.h"
+#include "includes.h"
 //初始化IIC
 void IIC_Init(void)
 {			
@@ -20,20 +20,26 @@ void IIC_Init(void)
 //产生IIC起始信号
 void IIC_Start(void)
 {
-	SDA_OUT();     //sda线输出
+	SDA_OUT();     //sda线设置为输出模式
+	
+	//这2行的作用是保证：SDA和SCL这2条线在下降之前都是高电平
 	IIC_SDA=1;	  	  
 	IIC_SCL=1;
+	
 	delay_us(4);
- 	IIC_SDA=0;//START:when CLK is high,DATA change form high to low 
+ 	IIC_SDA=0;//SDA线先下降
 	delay_us(4);
-	IIC_SCL=0;//钳住I2C总线，准备发送或接收数据 
+	IIC_SCL=0;//SCL线后下降，钳住I2C总线，准备发送或接收数据 
 }	  
 //产生IIC停止信号
 void IIC_Stop(void)
 {
 	SDA_OUT();//sda线输出
+	
+	//这2行的作用是保证：SDA和SCL这2条线在上升之前都是低电平
 	IIC_SCL=0;
 	IIC_SDA=0;//STOP:when CLK is high DATA change form low to high
+	
  	delay_us(4);
 	IIC_SCL=1; 
 	IIC_SDA=1;//发送I2C总线结束信号
@@ -110,12 +116,12 @@ u8 IIC_Read_Byte(unsigned char ack)
 	SDA_IN();//SDA设置为输入
     for(i=0;i<8;i++ )
 	{
-        IIC_SCL=0; 
+        IIC_SCL=0;
         delay_us(2);
 		IIC_SCL=1;
         receive<<=1;
         if(READ_SDA)receive++;   
-		delay_us(1); 
+		delay_us(1);
     }					 
     if (!ack)
         IIC_NAck();//发送nACK

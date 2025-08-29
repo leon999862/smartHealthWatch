@@ -783,7 +783,7 @@ static void app_task_adc(void *pvParameters)
 
 /**
  * MPU6050传感器处理任务函数
- * 负责初始化MPU6050、周期性读取加速度数据、实现步数检测和抬手唤醒屏幕功能
+ * 负责初始化MPU6050、使用iic通信周期性读取加速度数据、实现步数检测和抬手唤醒屏幕功能
  * @param pvParameters 任务参数（未使用）
  */
 static void app_task_mpu6050(void *pvParameters)
